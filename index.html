@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Junior UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body data-print="cv">
+<nav aria-label="Main"><div class="wrap">
+<a href="#home">Home</a><a href="#about">About Me</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#cv">Curriculum Vitae</a><a href="#letter">Application Letter</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header id="home" class="wrap hero">
+  <div>
+    <h1 data-f="name"></h1>
+    <div class="title">Aspiring Junior UI/UX Designer</div>
+    <p>A fresh graduate in Information Systems who enjoys creating clear and attractive designs.</p>
+    <div class="row"><button class="btn" onclick="download('cv')">Download CV</button><a class="btn alt" href="#projects">View My Projects</a></div>
+    <div class="row">
+      <a class="icon" data-l="github" aria-label="GitHub">GH</a><a class="icon" data-l="email" aria-label="Email">✉</a>
+    </div>
+  </div>
+  <div class="photo"><span>Add foto.jpg</span><img src="foto.jpeg" alt="Profile photo" onerror="this.remove()"></div>
+</header>
+
+<section id="about"><div class="wrap"><h2>About Me</h2><div class="grid">
+  <div class="card"><h3>Summary</h3><p>I am a fresh graduate in Information Systems. I enjoy design, and I want to make technology easy to use.</p></div>
+  <div class="card"><h3>Education</h3><p>Information Systems<br><span data-f="university"></span><br><span data-f="years"></span></p></div>
+  <div class="card"><h3>Career interests</h3><p>UI/UX design and graphic design. I want to learn how to design applications that people find easy to use.</p></div>
+</div></div></section>
+
+<section id="skills"><div class="wrap"><h2>Skills</h2><div class="grid" id="skillList"></div></div></section>
+<section id="projects"><div class="wrap"><h2>Practice Projects</h2><div class="grid" id="projectList"></div></div></section>
+
+<section id="cv"><div class="wrap"><h2>Curriculum Vitae</h2>
+<div class="paper">
+  <h1 data-f="name"></h1>
+  <p><span data-f="location"></span> | <span data-f="email"></span> | <span data-f="phone"></span><br><span data-f="github"></span></p>
+  <h4>Professional Summary</h4><p>Fresh graduate in Information Systems with basic design skills and a strong interest in UI/UX design.</p>
+  <h4>Education</h4><p>Information Systems, <span data-f="university"></span>, <span data-f="years"></span></p>
+  <h4>Practice Projects</h4><ul id="cvProjects"></ul>
+  <h4>Technical Skills</h4><p id="cvTech"></p>
+  <h4>Soft Skills</h4><p id="cvSoft"></p>
+  <h4>Learning Goals</h4><p>Improve my skills in Figma, user research, and prototyping.</p>
+  <h4>Languages</h4><p data-f="languages"></p>
+</div>
+<div class="row center"><button class="btn" onclick="download('cv')">Download CV PDF</button></div>
+</div></section>
+
+<section id="letter"><div class="wrap"><h2>Application Letter</h2>
+<div class="paper">
+  <p><span data-f="location"></span><br><span data-f="date"></span></p>
+  <p>Hiring Manager<br><span data-f="company"></span><br><span data-f="companyAddress"></span></p>
+  <p><strong>Subject: Application for the Junior UI/UX Designer Position</strong></p>
+  <p>Dear Hiring Manager,</p>
+  <p>I am writing to apply for the Junior UI/UX Designer position at <span data-f="company"></span>. I recently graduated in Information Systems from <span data-f="university"></span>.</p>
+  <p>I enjoy design and have made practice projects, including a campus event poster and an Android app UI design. Through these projects, I practiced arranging information, choosing colors, and creating clear layouts.</p>
+  <p>I am creative and willing to learn. I also want to improve my skills in Figma and user research so that I can design useful applications.</p>
+  <p>I have attached my Curriculum Vitae for your consideration. I would welcome the opportunity to discuss my application in an interview. Thank you for your time.</p>
+  <p>Sincerely,</p><p><br><span data-f="name"></span></p>
+</div>
+<div class="row center"><button class="btn" onclick="download('letter')">Download Application Letter PDF</button></div>
+</div></section>
+
+<section id="contact"><div class="wrap"><h2>Contact</h2><div class="grid">
+  <div class="card"><h3>Email</h3><a data-l="email" data-f="email"></a></div>
+  <div class="card"><h3>GitHub</h3><a data-l="github" data-f="github"></a></div>
+  <div class="card"><h3>Location</h3><p data-f="location"></p></div>
+</div></div></section>
+<footer>© <span id="year"></span> <span data-f="name"></span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ===== EDIT YOUR DATA HERE =====
+const profile = {
+  name:"Fatan Ariansyah Siregar", university:"Muhammadiyah University of North Sumatra", years:"2026 – 2029", gpa:"4.00",
+  location:"Simalungun, Indonesia", email:"siregardfatan@gmail.com", phone:"0838-2630-6094",
+  github:"github.com/fatan3967-dev",
+  company:"Creative Digital Studio", companyAddress:"Simalungun, North Sumatra, Indonesia", date:"27 December 2026",
+  languages:"Indonesian, English (Basic)"
+};
+// Keep only the skills you really have
+const skills = [
+  ["◎","Graphic Design",["Canva","Figma","Poster design"]],
+  ["▤","Visual Basics",["Color selection","Layout","Typography"]],
+  ["✦","Soft Skills",["Creativity","Communication","Teamwork","Willingness to learn"]]
+];
+// image: file name such as "project1.jpg"; link: URL of your work
+// Make these two designs first, then add the image file and link
+const projects = [
+  { title:"Campus Event Poster", text:"A practice poster design for a campus event.", tech:["Canva"], image:"foto 2.jpeg" },
+  { title:"Android App UI Design", text:"A UI design for an Android app, including login and registration screens, input forms, and data lists.", tech:["Figma"], image:"foto 1.png" }
+];
+const $ = id => document.getElementById(id);
+$("skillList").innerHTML = skills.map(([i,t,list]) => `<article class="card"><div class="sym" aria-hidden="true">${i}</div><h3>${t}</h3><div class="tags">${list.map(x=>`<span>${x}</span>`).join("")}</div></article>`).join("");
+$("projectList").innerHTML = projects.map((p,n) => `<article class="card"><div class="thumb" ${p.image?`style="background-image:url('${p.image}');background-size:contain;background-repeat:no-repeat;height:220px"`:""}>${p.image?"":n+1}</div><h3>${p.title}</h3><p>${p.text}</p><div class="tags">${p.tech.map(x=>`<span>${x}</span>`).join("")}</div><div class="row">${p.link?`<a class="btn alt" href="${p.link}" target="_blank" rel="noopener">View Project</a>`:`<span class="soft"></span>`}</div></article>`).join("");
+$("cvProjects").innerHTML = projects.map(p=>`<li><strong>${p.title}:</strong> ${p.text} (${p.tech.join(", ")})</li>`).join("");
+$("cvTech").textContent = skills.slice(0,2).flatMap(s=>s[2]).join(", ");
+$("cvSoft").textContent = skills[2][2].join(", ");
+$("year").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-f]").forEach(e => e.textContent = profile[e.dataset.f]);
+document.querySelectorAll("[data-l]").forEach(e => {
+  const k = e.dataset.l, v = profile[k];
+  if (v.startsWith("[")) { e.href = "#contact"; return; }
+  e.href = k === "email" ? "mailto:" + v : "https://" + v.replace(/^https?:\/\//,"");
+});
+document.title = profile.name + " | Junior UI/UX Designer";
+
+function download(type){
+  if (!window.jspdf) { document.body.dataset.print = type; window.print(); return; }
+  const pdf = new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+  let y = 20;
+  function write(text,size=10.5,bold=false,gap=2.5){
+    pdf.setFont("times",bold?"bold":"normal"); pdf.setFontSize(size);
+    pdf.splitTextToSize(text,174).forEach(line => {
+      if (y > 279) { pdf.addPage(); y = 20; }
+      pdf.text(line,18,y); y += size*0.46;
+    });
+    y += gap;
+  }
+  document.querySelectorAll("#"+type+" .paper > *").forEach(el => {
+    if (el.tagName==="H1") write(el.innerText,20,true);
+    else if (el.tagName==="H4") { y+=2; write(el.innerText,12,true,1.5); }
+    else if (el.tagName==="UL") el.querySelectorAll("li").forEach(li=>write("• "+li.innerText,10.5,false,1));
+    else write(el.innerText);
+  });
+  pdf.save(type==="cv"?"Curriculum_Vitae.pdf":"Application_Letter.pdf");
+}
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add("show"); io.unobserve(x.target); } }));
+  document.querySelectorAll("section h2,.card,.paper").forEach(e => { e.classList.add("reveal"); io.observe(e); });
+}
+</script>
+</body>
+</html>
